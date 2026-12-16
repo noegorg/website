@@ -1,6 +1,12 @@
 # Project state
 
-Last verified: 2026-09-18.
+Last verified: 2026-12-16.
+
+## December 2026 restyle
+
+The whole site was restyled in a soft beige, peach and cream palette with Playfair Display and Open Sans (see `DESIGN.md` and `doc/decisions.md`). It is delivered as a pull request awaiting Andrea's review. Checked with `npm run check`, `npm run build` and screenshots at 1440 px and 390 px.
+
+Open points: verify that the content still equals the live site (the live site could not be fetched during the restyle), confirm "500+ pazienti soddisfatti" versus "seguiti", and supply a larger original of the mark.
 
 ## Current implementation
 

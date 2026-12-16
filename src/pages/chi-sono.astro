@@ -5,18 +5,23 @@ import '../styles/service-pages.css';
 ---
 
 <BaseLayout title="Chi sono | Noemi Grigoletto" description="La formazione e la missione di Noemi Grigoletto, dietista nutrizionista.">
-	<div class="page-shell service-page">
-		<h1 class="service-page__title--italic">Chi sono</h1>
-		<div class="service-page__grid">
-			<section class="service-page__panel">
+	<section class="page-head">
+		<div class="page-shell page-head__inner">
+			<p class="eyebrow">Chi sono</p>
+			<h1>Chi <em>sono</em></h1>
+		</div>
+	</section>
+	<div class="page-shell page-body">
+		<div class="two-columns">
+			<section class="card lift">
 				<h2>La mia formazione</h2>
 				<p>Mi sono laureata in Dietistica all’Università degli Studi di Padova e ho conseguito il master in nutrizione sportiva SANIS.</p>
-				<ButtonLink href="/#training-title" variant="text">Laurea, tirocini e master</ButtonLink>
+				<ButtonLink href="/#training-title" class="visit-booking">Laurea, tirocini e master</ButtonLink>
 			</section>
-			<section class="service-page__panel">
+			<section class="card lift">
 				<h2>La mia missione</h2>
 				<p>Voglio aiutarti a rendere la sana alimentazione un’abitudine spontanea e consapevole.</p>
-				<ButtonLink href="/#philosophy-title" variant="text">Leggi la mia missione</ButtonLink>
+				<ButtonLink href="/#mission-title" class="visit-booking">Leggi la mia missione</ButtonLink>
 			</section>
 		</div>
 	</div>

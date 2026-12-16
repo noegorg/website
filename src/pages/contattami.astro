@@ -6,23 +6,28 @@ import { site } from '../data/site';
 import '../styles/service-pages.css';
 ---
 
-<BaseLayout title="Contattami | Noemi Grigoletto" description="Scrivi o telefona alla dietista Noemi Grigoletto, oppure prenota una prima visita.">
-	<div class="page-shell service-page">
-		<h1 class="service-page__title--italic">Contattami</h1>
-		<div class="service-page__grid">
-			<section class="service-page__panel">
+<BaseLayout title="Contattami | Noemi Grigoletto" description="Scrivi o telefona alla dietista nutrizionista Noemi Grigoletto, oppure prenota una prima visita.">
+	<section class="page-head">
+		<div class="page-shell page-head__inner">
+			<p class="eyebrow">Noemi Grigoletto · Dietista Nutrizionista</p>
+			<h1>Contattami</h1>
+		</div>
+	</section>
+	<div class="page-shell page-body">
+		<div class="two-columns">
+			<section class="card card--cream">
 				<h2>Scrivimi o chiamami</h2>
 				<ul class="contact-links">
 					<li><a href={`mailto:${site.email}`}><Icon name="mail" size={20} /><span>{site.email}</span></a></li>
 					<li><a href={site.phoneHref}><Icon name="phone" size={20} /><span>{site.phoneDisplay}</span></a></li>
 				</ul>
 			</section>
-			<section class="service-page__panel">
+			<section class="card card--peach">
 				<h2>Prenota una visita</h2>
 				<p class="booking-intro">Per prenotare una prima visita, compila il modulo online.</p>
 				<ButtonLink href={site.bookingUrl} external>Prenota una prima visita</ButtonLink>
 			</section>
-			<section class="service-page__panel contact-locations">
+			<section class="card span-all">
 				<h2>Dove mi trovi</h2>
 				<ul class="locations-list">
 					{site.locations.map(({ name, address, mapUrl }) => (
@@ -43,45 +48,3 @@ import '../styles/service-pages.css';
 		</div>
 	</div>
 </BaseLayout>
-
-<style>
-	.booking-intro { margin-bottom: 1.25rem; }
-	.service-page__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
-
-	.contact-locations { grid-column: 1 / -1; }
-
-	.service-page__panel .contact-links,
-	.service-page__panel .locations-list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.locations-list li + li { margin-top: 0.85rem; }
-
-	.physical-location { display: flex; align-items: flex-start; gap: 0.65rem; }
-	.physical-location :global(svg) { flex-shrink: 0; margin-top: 0.15rem; color: var(--color-terracotta); }
-	.location-map {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		min-height: 2.75rem;
-		color: var(--color-terracotta);
-		font-weight: 700;
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-	.location-map:hover { text-decoration-thickness: 2px; }
-	.location-map:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
-
-	.contact-links a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.9rem;
-		min-height: 2.75rem;
-		font-size: clamp(0.75rem, 3.5vw, 0.9375rem);
-		white-space: nowrap;
-	}
-	.contact-links a :global(svg) { flex-shrink: 0; color: var(--color-terracotta); }
-	.contact-links a span { white-space: nowrap; }
-</style>

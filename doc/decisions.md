@@ -48,3 +48,12 @@ Last reviewed: 2026-09-18.
 ## Homepage typography
 
 - Use Poppins and Lora for the homepage reference-inspired design; these are the typefaces identified in the supplied PDF. Use Lora Italic for the page titles of Educazione alimentare, Percorso nutrizionale personalizzato, and Come si svolge.
+
+## December 2026 restyle
+
+- Restyled the whole site after Andrea's test design "Noemi Nuovo Design", keeping all content of the live site. This supersedes the earlier type direction (Simonetta, Droid Serif, Shrikhand, Poppins, Lora) and the homepage-only beige overrides above.
+- Fonts: Playfair Display (variable) for headings and Open Sans for body. Removed the Poppins, Lora, Shrikhand and Simonetta packages and the self-hosted Droid Serif file.
+- Palette: beige background, dark brown text, with muted peach and cream-yellow tints. The previous exclusion of green stays; pink and blue were tried and rejected as too contrasty. Pink and peach blobs appear only on the homepage hero.
+- Header shows "Dietista Nutrizionista" and the mark; "Contattami" is a separate dark button. The menu keeps Home, Educazione alimentare, Percorso nutrizionale, Contattami (Chi sono stays outside the menu).
+- Homepage uses a portrait with a lightened wall (`public/images/noemi-profilo-caldo.webp`, derived from `noemi-profilo.webp`) in a morphing frame, and the badge "500+ pazienti soddisfatti" next to it.
+- Accordions use native `details` with a "+" indicator. No JavaScript was added.

@@ -14,6 +14,10 @@ Last registry verification: 2026-09-18.
 
 Version checks used official npm registry metadata. The dependency lockfile was refreshed, compatible audit fixes were applied, and `npm audit` reported zero known vulnerabilities at the time above.
 
+## Fonts
+
+- `@fontsource-variable/playfair-display` 5.3.1 (headings, with italic) and `@fontsource-variable/open-sans` (body), both self-hosted by Fontsource. Poppins, Lora, Shrikhand and Simonetta were removed in the December 2026 restyle.
+
 ## Runtime
 
 - `package.json` requires Node.js `>=22.12.0`, matching Astro 7's engine requirement.

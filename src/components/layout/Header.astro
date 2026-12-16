@@ -17,7 +17,7 @@ const currentState = (href: string) => {
 
 		<nav class="desktop-nav" aria-label="Navigazione principale">
 			<ul>
-				{navigation.map((item) => (
+				{navigation.filter((item) => item.href !== '/contattami').map((item) => (
 					<li>
 						<a href={item.href} aria-current={currentState(item.href)}>{item.label}</a>
 					</li>
@@ -26,7 +26,7 @@ const currentState = (href: string) => {
 		</nav>
 
 		<div class="desktop-cta">
-			<ButtonLink href={site.bookingUrl} external>Prenota una prima visita</ButtonLink>
+			<ButtonLink href="/contattami" icon="mail" arrow="none" compact>Contattami</ButtonLink>
 		</div>
 
 		<details class="mobile-nav">

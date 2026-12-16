@@ -1,512 +1,289 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import '@fontsource/poppins/400.css';
-import '@fontsource/poppins/500.css';
-import '@fontsource/poppins/700.css';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 import ContactBand from '../components/sections/ContactBand.astro';
 import Icon from '../components/ui/Icon.astro';
 import { reviewColumns } from '../data/reviews';
-import { foodEducation } from '../data/services';
 import { site } from '../data/site';
 ---
 
 <BaseLayout
-	title="Noemi Grigoletto | Dietista"
+	title="Noemi Grigoletto | Dietista Nutrizionista"
 	description="Percorsi nutrizionali personalizzati per costruire un rapporto consapevole, equilibrato e sereno con l’alimentazione. Consulenze online e in ambulatorio."
 >
 	<section class="hero" aria-labelledby="hero-title">
+		<span class="blob blob--1" aria-hidden="true"></span>
+		<span class="blob blob--2" aria-hidden="true"></span>
+		<span class="blob blob--3" aria-hidden="true"></span>
 		<div class="page-shell hero__grid">
 			<div class="hero__content">
-				<p class="eyebrow">Dietista nutrizionista · Consulenze online e in ambulatorio</p>
-				<h1 id="hero-title">il cibo è<br /><em>il tuo alleato</em></h1>
-				<p class="hero__lead">Un percorso nutrizionale fatto di ascolto e consapevolezza, lontano da diete rigide e rinunce.</p>
-				<div class="hero__actions">
+				<p class="eyebrow intro">Dietista Nutrizionista · Consulenze online e in ambulatorio</p>
+				<h1 id="hero-title" class="intro intro--1">il cibo è<br /><em>il tuo alleato</em></h1>
+				<p class="hero__lead intro intro--2">Un percorso nutrizionale fatto di ascolto e consapevolezza, lontano da diete rigide e rinunce.</p>
+				<div class="hero__actions intro intro--3">
 					<ButtonLink href={site.bookingUrl} external>Prenota una prima visita</ButtonLink>
-					<ButtonLink href="/contattami" variant="secondary">Contattami</ButtonLink>
+					<ButtonLink href="/contattami" variant="secondary" icon="mail" arrow="none">Contattami</ButtonLink>
 				</div>
 			</div>
 
-			<div class="hero__portrait">
-				<img src={site.portrait.src} alt={site.portrait.alt} width={site.portrait.width} height={site.portrait.height} fetchpriority="high" />
+			<div class="hero__portrait intro intro--2">
+				<span class="hero__ring" aria-hidden="true"></span>
+				<div class="hero__photo">
+					<img src={site.portrait.src} alt={site.portrait.alt} width={site.portrait.width} height={site.portrait.height} fetchpriority="high" />
+				</div>
+				<p class="hero__badge"><strong>500+</strong><span>pazienti<br />soddisfatti</span></p>
 			</div>
 		</div>
 	</section>
 
 	<aside id="contatti-rapidi" class="quick-contact" aria-label="Contatti rapidi">
 		<div class="page-shell quick-contact__inner">
-			<a href={`mailto:${site.email}`} aria-label={`Scrivi a ${site.email}`} title="Scrivimi via email"><Icon name="mail" size={27} /><span class="sr-only">Scrivimi via email</span></a>
-			<a href={site.phoneHref} aria-label={`Chiama ${site.phoneDisplay}`} title="Chiamami"><Icon name="phone" size={27} /><span class="sr-only">Chiamami</span></a>
-			<a href={site.socials[0].href} target="_blank" rel="noreferrer" aria-label="Seguimi su Instagram" title="Instagram"><Icon name="instagram" size={27} /><span class="sr-only">Instagram</span></a>
-			<a href={site.socials[1].href} target="_blank" rel="noreferrer" aria-label="Seguimi su Facebook" title="Facebook"><Icon name="facebook" size={27} /><span class="sr-only">Facebook</span></a>
+			<a href={`mailto:${site.email}`} aria-label={`Scrivi a ${site.email}`} title="Scrivimi via email"><Icon name="mail" size={24} /></a>
+			<a href={site.phoneHref} aria-label={`Chiama ${site.phoneDisplay}`} title="Chiamami"><Icon name="phone" size={24} /></a>
+			<a href={site.socials[0].href} target="_blank" rel="noreferrer" aria-label="Seguimi su Instagram" title="Instagram"><Icon name="instagram" size={24} /></a>
+			<a href={site.socials[1].href} target="_blank" rel="noreferrer" aria-label="Seguimi su Facebook" title="Facebook"><Icon name="facebook" size={24} /></a>
 		</div>
 	</aside>
 
-	<section class="training-section" aria-labelledby="training-title">
-		<div class="page-shell training-section__inner">
-			<div>
-				<h2 id="training-title">La mia formazione</h2>
+	<section class="training" aria-labelledby="training-title">
+		<div class="page-shell training__inner">
+			<div class="training__heading reveal">
+				<p class="eyebrow">Formazione</p>
+				<h2 id="training-title">La mia <em>formazione</em></h2>
 			</div>
-			<div class="training-section__facts">
-				<article>
+			<div class="training__facts">
+				<article class="card lift">
 					<h3>Laurea in Dietistica (L-SNT/3)</h3>
-					<p>Università degli Studi di Padova</p>
+					<p class="training__university">Università degli Studi di Padova</p>
 					<h4>Tirocini formativi</h4>
 					<ul>
 						<li><strong>Ristorazione collettiva</strong> presso Serenissima Ristorazione S.p.A.</li>
 						<li><strong>Educazione alimentare</strong> presso GASOL Foundation a Barcellona.</li>
-						<li><strong>Dietetica e Nutrizione Clinica</strong> presso il <span class="training-section__placement">Policlinico Universitario di Padova.</span></li>
+						<li><strong>Dietetica e Nutrizione Clinica</strong> presso il Policlinico Universitario di Padova.</li>
 					</ul>
 				</article>
-				<article>
+				<article class="card lift">
 					<h3>Master in nutrizione sportiva</h3>
 					<p>SANIS - Scuola di Nutrizione ed Integrazione nello Sport</p>
 				</article>
-				<article><h3>500+</h3><p>pazienti seguiti nel mio percorso professionale.</p></article>
 			</div>
 		</div>
 	</section>
 
-	<section class="philosophy-section" aria-labelledby="philosophy-title">
-		<div class="page-shell philosophy-section__inner">
+	<section class="mission" aria-labelledby="mission-title">
+		<div class="mission__inner reveal">
 			<p class="eyebrow">La mia missione</p>
-			<h2 id="philosophy-title">Rendere la sana alimentazione un’abitudine spontanea e consapevole.</h2>
-			<p class="philosophy-section__lead">Anche la mia storia personale mi ha insegnato quanto falsi miti e mode alimentari possano allontanarci dall’ascolto del corpo. Insieme faremo un percorso che ti porterà a raggiungere il tuo obiettivo e a mantenerlo attraverso la creazione di sane abitudini che diventeranno il tuo stile di vita.</p>
-			<p class="philosophy-section__reminder">Ricordati che l’importante non è la velocità con cui raggiungi il tuo obiettivo, ma credere fermamente di poterlo raggiungere.</p>
-			<p class="philosophy-section__closing">Io sono qui per accompagnarti.</p>
+			<h2 id="mission-title">Rendere la sana alimentazione un’abitudine <em>spontanea</em> e <em>consapevole</em>.</h2>
+			<p class="mission__lead">Anche la mia storia personale mi ha insegnato quanto falsi miti e mode alimentari possano allontanarci dall’ascolto del corpo. Insieme faremo un percorso che ti porterà a raggiungere il tuo obiettivo e a mantenerlo attraverso la creazione di sane abitudini che diventeranno il tuo stile di vita.</p>
+			<p class="mission__reminder accent">Ricordati che l’importante non è la velocità con cui raggiungi il tuo obiettivo, ma credere fermamente di poterlo raggiungere.</p>
+			<p class="mission__closing">Io sono qui per accompagnarti.</p>
 		</div>
 	</section>
 
-	<section class="services-section" id="di-cosa-mi-occupo" aria-labelledby="services-title">
-		<div class="page-shell">
-			<h2 id="services-title">Di cosa mi occupo</h2>
-			<div class="services-grid">
-				<a class="service-card" href="/di-cosa-mi-occupo">
-					<Icon name={foodEducation.icon} size={42} />
-					<h3>{foodEducation.title}</h3>
-					<span aria-hidden="true">→</span>
+	<section class="services" id="di-cosa-mi-occupo" aria-labelledby="services-title">
+		<div class="page-shell services__inner">
+			<h2 id="services-title" class="reveal">Di cosa <em>mi occupo</em></h2>
+			<div class="services__grid">
+				<a class="service-card service-card--peach lift reveal" href="/di-cosa-mi-occupo">
+					<img src="/images/noemi-serate-informative.webp" alt="Noemi presenta una serata informativa sui carboidrati" width="1200" height="1450" loading="lazy" decoding="async" />
+					<div class="service-card__body">
+						<h3>Educazione <em>alimentare</em></h3>
+						<span class="service-card__cta">Scopri <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></span>
+					</div>
 				</a>
-				<a class="service-card" href="/consulenze">
-					<Icon name="clinical" size={42} />
-					<h3>Percorso nutrizionale personalizzato</h3>
-					<span aria-hidden="true">→</span>
+				<a class="service-card service-card--cream lift reveal" href="/consulenze">
+					<img src="/images/noemi-consulenza-nutrizionale.webp" alt="Noemi durante una consulenza nutrizionale in studio" width="1200" height="953" loading="lazy" decoding="async" />
+					<div class="service-card__body">
+						<h3>Percorso nutrizionale <em>personalizzato</em></h3>
+						<span class="service-card__cta">Scopri <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"></path></svg></span>
+					</div>
 				</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="reviews-section" aria-labelledby="reviews-title">
-		<div class="page-shell">
+	<section class="reviews" aria-labelledby="reviews-title">
+		<div class="page-shell reveal">
 			<h2 id="reviews-title">Recensioni</h2>
-			<ul class="reviews-list" tabindex="0" aria-labelledby="reviews-title">
-				{reviewColumns.flat().map(({ name, quote }) => {
-					const isLong = quote.length > 150;
-					const cutoff = quote.lastIndexOf(' ', 150);
-					const excerpt = quote.slice(0, cutoff > 0 ? cutoff : 150).trimEnd();
-					return (
-						<li class="review-card">
-							<strong>{name}</strong>
-							<span class="review-card__rating" role="img" aria-label="5 stelle su 5">★★★★★</span>
-							{isLong ? (
-								<>
-									<p class="review-card__excerpt">{excerpt}…</p>
-									<details class="review-card__details">
-										<summary>
-											<span class="review-more">Altro…</span>
-											<span class="review-less">Mostra meno</span>
-											<span class="sr-only"> nella recensione di {name}</span>
-										</summary>
-										<blockquote>{quote}</blockquote>
-									</details>
-								</>
-							) : <blockquote>{quote}</blockquote>}
-						</li>
-					);
-				})}
-			</ul>
 		</div>
+		<ul class="reviews__list" tabindex="0" aria-labelledby="reviews-title">
+			{reviewColumns.flat().map(({ name, quote }) => {
+				const isLong = quote.length > 150;
+				const cutoff = quote.lastIndexOf(' ', 150);
+				const excerpt = quote.slice(0, cutoff > 0 ? cutoff : 150).trimEnd();
+				return (
+					<li class="review-card">
+						<strong>{name}</strong>
+						<span class="review-card__rating" role="img" aria-label="5 stelle su 5">★★★★★</span>
+						{isLong ? (
+							<>
+								<p class="review-card__excerpt">{excerpt}…</p>
+								<details class="review-card__details">
+									<summary>
+										<span class="review-more">Altro…</span>
+										<span class="review-less">Mostra meno</span>
+										<span class="sr-only"> nella recensione di {name}</span>
+									</summary>
+									<blockquote>{quote}</blockquote>
+								</details>
+							</>
+						) : <blockquote>{quote}</blockquote>}
+					</li>
+				);
+			})}
+		</ul>
 	</section>
 
 	<ContactBand />
 </BaseLayout>
 
 <style>
-	:global(main:has(.hero)) {
-		--font-sans: "Poppins", sans-serif;
-		--font-display: "Lora", Georgia, serif;
-		--font-serif: "Lora", Georgia, serif;
-		--color-cocoa: #52463e;
-		--color-cocoa-soft: #65584f;
-		--color-ivory: #f8f3ef;
-		--color-paper: #fffdfb;
-		--color-caramel: #a38b7a;
-		--color-sand: #eee3db;
-		--color-blush: #e4d5ca;
-		--color-blush-light: #f5ede7;
-		--color-terracotta: #895b42;
-		--color-honey: #c9b4a5;
-		--border: 1px solid #e4d7cf;
-		background: var(--color-ivory);
-		color: var(--color-cocoa);
-		font-family: var(--font-sans);
+	.hero { position: relative; overflow: hidden; mask-image: linear-gradient(to bottom, #000 80%, transparent); padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3.75rem, 8vw, 6.25rem); }
+	.blob { position: absolute; border-radius: 50%; filter: blur(3.5rem); pointer-events: none; }
+	.blob--1 { width: 32rem; height: 32rem; top: -7.5rem; left: -8.75rem; background: #e6d5bf; opacity: 0.9; }
+	.blob--2 { width: 28rem; height: 28rem; top: 7.5rem; right: -5rem; background: #e6d2d2; opacity: 0.8; }
+	.blob--3 { width: 24rem; height: 24rem; bottom: -5rem; left: 38%; background: #e3c8b8; opacity: 0.7; }
+	@media (prefers-reduced-motion: no-preference) {
+		.blob--1 { animation: drift 18s ease-in-out infinite alternate; }
+		.blob--2 { animation: drift 22s ease-in-out infinite alternate; }
+		.blob--3 { animation: drift 26s ease-in-out infinite alternate; }
+		.hero__ring { animation: spin 22s linear infinite; }
+		.hero__photo { animation: morph 14s ease-in-out infinite; }
+		.hero__badge { animation: float 6s ease-in-out infinite; }
 	}
 
-	:global(main:has(.hero) h1),
-	:global(main:has(.hero) h2),
-	:global(main:has(.hero) h3) {
-		font-family: var(--font-sans);
-		font-weight: 750;
-		letter-spacing: -0.04em;
-	}
+	.hero__grid { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
+	.hero__content { flex: 1 1 30rem; display: flex; flex-direction: column; gap: 1.75rem; }
+	.hero h1 { font-size: clamp(3.4rem, 7vw, 6.25rem); line-height: 1; letter-spacing: -0.01em; }
+	.hero__lead { max-width: 30rem; font-size: 1.1875rem; color: var(--text); }
+	.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
-	:global(main:has(.hero) .eyebrow) {
-		font-family: var(--font-sans);
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.2em;
-		text-transform: uppercase;
+	.hero__portrait { position: relative; flex: 1 1 25rem; display: flex; justify-content: center; padding-block: 1.5rem; }
+	.hero__ring {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: min(32.5rem, 98%);
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		border: 2px dashed var(--camel);
+		border-radius: 50%;
+		opacity: 0.6;
 	}
-
-	:global(main:has(.hero) .button-link--primary) {
-		background: linear-gradient(135deg, #835039, #925f47);
-		box-shadow: 0 0.8rem 1.8rem rgb(82 70 62 / 0.18);
-	}
-
-	.hero {
+	.hero__photo {
 		position: relative;
+		width: min(27.5rem, 82%);
+		aspect-ratio: 4 / 5;
 		overflow: hidden;
-		background:
-			radial-gradient(circle at 75% 22%, #fffdfb 0, transparent 38%),
-			radial-gradient(circle at 15% 85%, #e9dad0 0, transparent 40%),
-			linear-gradient(135deg, #f8f3ef, #eee2da);
+		background: #e6d5bf;
+		border-radius: 58% 42% 46% 54% / 52% 48% 52% 48%;
+		box-shadow: 0 1.75rem 1.9rem rgb(59 42 30 / 0.22);
 	}
-
-	.hero__grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 0.95fr);
-		align-items: center;
-		gap: clamp(2rem, 5vw, 6rem);
-		padding-block: clamp(2.75rem, 6vw, 5.5rem);
-	}
-
-	.hero h1 {
-		max-width: 48rem;
-		margin-bottom: 1.75rem;
-		font-weight: 750;
-		letter-spacing: -0.012em;
-	}
-
-	.hero h1 em {
-		color: var(--color-terracotta);
-		font-family: var(--font-display);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-	}
-
-	.hero__lead {
-		max-width: 38rem;
-		margin-bottom: 2rem;
-		color: var(--color-cocoa-soft);
-		font-size: clamp(1.15rem, 1.8vw, 1.38rem);
-		line-height: 1.55;
-	}
-
-	.hero__actions {
+	.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+	.hero__badge {
+		position: absolute;
+		left: 0;
+		top: 18%;
 		display: flex;
-		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.75rem;
+		padding: 0.9rem 1.25rem;
+		background: rgb(255 255 255 / 0.85);
+		border: 3px solid #fff;
+		border-radius: 1.75rem;
+		box-shadow: 0 1.1rem 1.9rem -1.1rem rgb(59 42 30 / 0.4);
+		font-size: 0.875rem;
+		line-height: 1.3;
+		color: var(--text);
 	}
+	.hero__badge strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--ink); }
 
-	:global(.hero__actions .button-link) {
-		min-height: 4.75rem;
-		padding-inline: clamp(1rem, 2.5vw, 2.25rem);
-		font-size: 1.125rem;
-	}
-
-	.hero__portrait {
-		position: relative;
-		align-self: center;
-		justify-self: center;
-		width: min(100%, 28rem);
-	}
-
-	.hero__portrait img {
-		width: 100%;
-		height: auto;
-	}
-
-	.quick-contact {
-		border-block: var(--border);
-		background: var(--color-paper);
-	}
-
-	.quick-contact__inner {
-		display: flex;
-		min-height: 6.25rem;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.65rem, 2vw, 1.25rem);
-	}
-
+	.quick-contact { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+	.quick-contact__inner { display: flex; justify-content: center; gap: 0.9rem; }
 	.quick-contact a {
 		display: inline-flex;
-		width: 3.25rem;
-		height: 3.25rem;
 		align-items: center;
 		justify-content: center;
-		border: 1px solid color-mix(in srgb, var(--color-terracotta) 42%, transparent);
+		width: 3.5rem;
+		height: 3.5rem;
+		background: var(--veil);
+		border: 3px solid #fff;
 		border-radius: 50%;
-		color: var(--color-terracotta);
-		text-decoration: none;
-		transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+		transition: transform 0.25s, box-shadow 0.25s;
 	}
+	.quick-contact a:hover { transform: translateY(-2px); box-shadow: 0 0.9rem 1.5rem -0.75rem rgb(59 42 30 / 0.5); }
 
-	.quick-contact a:hover {
-		background: var(--color-terracotta);
-		color: white;
-		transform: translateY(-2px);
-	}
+	.training { padding-block: clamp(3.75rem, 8vw, 6.9rem); background: var(--peach); }
+	.training__inner { display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(2rem, 5vw, 4.5rem); }
+	.training__heading { flex: 1 1 17rem; display: flex; flex-direction: column; gap: 1.4rem; }
+	.training__heading h2 { font-size: clamp(2.5rem, 5vw, 4.1rem); }
+	.training__facts { flex: 2 1 28rem; display: flex; flex-direction: column; gap: 0.9rem; }
+	.training .card { background: var(--veil); }
+	.training .card h3 { margin-bottom: 0.4rem; }
+	.training .card h4 { margin-block: 1.1rem 0.6rem; font-size: 1.125rem; }
+	.training__university { margin-bottom: 0.5rem; }
 
-	.philosophy-section {
-		background: linear-gradient(135deg, #f5ede7, #e7d8ce);
-	}
+	.mission { padding: clamp(5rem, 10vw, 8.75rem) var(--gutter); text-align: center; }
+	.mission__inner { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; max-width: 57.5rem; margin-inline: auto; }
+	.mission h2 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.12; }
+	.mission__lead { max-width: 45rem; font-size: 1.125rem; color: var(--text); }
+	.mission__reminder { max-width: 47.5rem; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.4; font-weight: 500; color: var(--text); }
+	.mission__closing { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; color: var(--accent); }
 
-	.philosophy-section__inner {
-		max-width: 69rem;
-		padding-block: var(--section-space);
-		text-align: center;
-	}
-
-	.philosophy-section h2 {
-		max-width: 64rem;
-		margin: 0 auto 2rem;
-	}
-
-	.philosophy-section__lead {
-		max-width: 48rem;
-		margin: 0 auto 2rem;
-		color: var(--color-cocoa-soft);
-		font-size: clamp(1.08rem, 1.6vw, 1.28rem);
-	}
-
-	.philosophy-section__reminder {
-		max-width: 43rem;
-		margin: 0 auto 2rem;
-		font-family: var(--font-display);
-		font-size: clamp(1.45rem, 3vw, 2.35rem);
-		font-style: italic;
-		font-weight: 400;
-		letter-spacing: -0.015em;
-		line-height: 1.35;
-	}
-
-	.philosophy-section__closing {
-		margin: 0;
-		color: var(--color-terracotta);
-		font-size: clamp(1.25rem, 2.1vw, 1.5rem);
-		font-weight: 700;
-		line-height: 1.35;
-	}
-
-	.training-section {
-		padding-block: clamp(3rem, 6vw, 5rem);
-		background: linear-gradient(135deg, var(--color-sand), var(--color-blush));
-	}
-
-	.training-section__inner {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
+	.services { padding-bottom: clamp(5rem, 10vw, 8.75rem); }
+	.services__inner { display: flex; flex-direction: column; gap: 2.25rem; }
+	.services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.75rem; }
+	.service-card { display: flex; flex-direction: column; padding: 0.75rem; border: 3px solid #fff; border-radius: 2.25rem; text-decoration: none; color: var(--ink); }
+	.service-card:hover { color: var(--ink); }
+	.service-card--peach { background: var(--peach); }
+	.service-card--cream { background: var(--cream); }
+	.service-card img { width: 100%; height: 18.75rem; object-fit: cover; object-position: center top; border-radius: 1.75rem; }
+	.service-card__body { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem 1.4rem 0.9rem; }
+	.service-card h3 { font-size: 1.875rem; line-height: 1.15; }
+	.service-card__cta {
+		align-self: flex-start;
+		display: inline-flex;
 		align-items: center;
-		gap: clamp(1.5rem, 5vw, 5rem);
-	}
-
-	.training-section__facts {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.training-section__facts article {
-		border: var(--border);
-		border-radius: 2rem;
-		background: var(--color-paper);
-		padding: clamp(1.5rem, 3vw, 2.25rem);
-	}
-
-	.training-section h2 { margin-bottom: 0; }
-	.training-section__facts h3 { margin-bottom: 0.75rem; }
-	.training-section__facts h4 { margin: 1.25rem 0 0.5rem; font-weight: 700; }
-	.training-section__facts ul {
-		margin: 0;
-		padding-inline-start: 1.25rem;
-		font-size: 0.875rem;
-		list-style: disc;
-		color: var(--color-cocoa-soft);
-	}
-	.training-section__placement { white-space: nowrap; }
-	.training-section__facts li + li { margin-top: 0.4rem; }
-	.training-section__facts p { margin-bottom: 0; color: var(--color-cocoa-soft); }
-	.services-section {
-		background: var(--color-ivory);
-		padding-block: var(--section-space);
-	}
-
-	.services-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 22rem));
-		margin-top: clamp(1.5rem, 4vw, 3rem);
-		gap: clamp(0.75rem, 3vw, 2rem);
-	}
-
-	.service-card {
-		display: flex;
-		aspect-ratio: 1;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.35rem, 2vw, 1.25rem);
-		padding: clamp(0.5rem, 2vw, 1.5rem);
-		border: var(--border);
-		border-radius: clamp(1rem, 3vw, 2rem);
-		background: var(--color-paper);
-		color: var(--color-cocoa);
-		text-align: center;
-		text-decoration: none;
-	}
-
-	.service-card:nth-child(2) {
-		background: #d8beb0;
-	}
-
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.service-card {
-			transition: transform 350ms cubic-bezier(.16, 1, .3, 1), border-color 250ms ease, box-shadow 350ms ease;
-		}
-
-		.service-card svg,
-		.service-card span {
-			transition: transform 350ms cubic-bezier(.16, 1, .3, 1);
-		}
-
-		.service-card:hover {
-			transform: translateY(-0.4rem);
-			border-color: var(--color-terracotta);
-			box-shadow: 0 0.75rem 2rem rgb(82 70 62 / 0.12);
-		}
-
-		.service-card:hover svg { transform: translateY(-0.2rem); }
-		.service-card:hover span { transform: translateX(0.4rem); }
-	}
-
-	.service-card h3 {
-		margin: 0;
-		font-size: clamp(0.95rem, 2.5vw, 1.75rem);
-	}
-
-	.service-card svg,
-	.service-card span {
-		color: var(--color-terracotta);
-	}
-
-	.service-card svg {
-		width: clamp(1.5rem, 5vw, 2.625rem);
-		height: auto;
-	}
-
-	.reviews-section {
-		background: linear-gradient(145deg, #f2e8e1, #e5d4c9);
-		padding-block: var(--section-space);
-	}
-
-	.reviews-list {
-	--review-size: min(17rem, calc(100vw - 3rem));
-		display: grid;
-		grid-auto-flow: column;
-		grid-auto-columns: var(--review-size);
-		align-items: start;
-		gap: 0.9rem;
-		margin-top: 1.5rem;
-		padding: 0.25rem 0.25rem 1rem;
-		list-style: none;
-		overflow-x: auto;
-		scroll-snap-type: x proximity;
-		scroll-padding-inline: 0.25rem;
-	}
-
-	.review-card {
-		min-height: var(--review-size);
-		padding: 1rem;
-		border: var(--border);
-		border-radius: var(--radius-md);
-		background: var(--color-paper);
-		scroll-snap-align: start;
-	}
-
-	.review-card__rating {
-		display: block;
-		margin: 0.25rem 0 0.65rem;
-		color: #a36b00;
-		letter-spacing: 0.1em;
-	}
-
-	.review-card blockquote,
-	.review-card__excerpt {
-		margin: 0;
-		font-size: 0.875rem;
-		line-height: 1.55;
-		overflow-wrap: anywhere;
-	}
-
-	.review-card blockquote { white-space: pre-line; }
-
-	.review-card__details summary {
-		display: flex;
-		width: max-content;
-		align-items: center;
-		min-height: 2.75rem;
-		cursor: pointer;
-		font-size: 0.875rem;
+		gap: 0.75rem;
+		min-height: 3rem;
+		padding: 0 1.5rem;
+		background: var(--ink);
+		border-radius: 999px;
+		color: var(--bg);
 		font-weight: 600;
-		text-decoration: underline;
 	}
 
+	.reviews { padding-block: clamp(4.5rem, 9vw, 7.5rem); background: var(--peach); }
+	.reviews h2 { margin-bottom: 2.25rem; }
+	.reviews__list {
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		margin: 0;
+		padding: 0.75rem var(--gutter) 1.75rem;
+		overflow-x: auto;
+		list-style: none;
+	}
+	.review-card {
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		box-sizing: border-box;
+		width: 17rem;
+		padding: 1.25rem;
+		background: #fffdfb;
+		border: 1px solid #e4d7cf;
+		border-radius: 1.5rem;
+	}
+	.review-card strong { font-family: var(--font-display); font-size: 1.0625rem; }
+	.review-card__rating { color: var(--star); font-size: 1.125rem; letter-spacing: 0.19rem; }
+	.review-card p, .review-card blockquote { margin: 0; font-size: 0.875rem; line-height: 1.55; color: #52463e; white-space: pre-line; }
+	.review-card__details summary { cursor: pointer; font-size: 0.875rem; font-weight: 700; color: var(--accent); list-style: none; }
 	.review-card__details summary::-webkit-details-marker { display: none; }
-
-	.review-card:has(details[open]) .review-card__excerpt,
-	.review-card__details[open] .review-more,
-	.review-card__details:not([open]) .review-less { display: none; }
-
-
-	@media (max-width: 64rem) {
-		.hero__grid {
-			grid-template-columns: 1fr 0.8fr;
-		}
-
-	}
-
-	@media (max-width: 48rem) {
-		.hero__grid {
-			grid-template-columns: 1fr;
-			padding-top: 4rem;
-		}
-
-		.hero__portrait {
-			width: min(100%, 27rem);
-		}
-
-		.hero__actions {
-			display: grid;
-		}
-
-		.training-section__inner {
-			grid-template-columns: 1fr;
-		}
-
-		.quick-contact__inner {
-			min-height: 5rem;
-		}
-
-	}
-	@media (max-width: 23rem) {
-		.training-section__placement { white-space: normal; }
-	}
+	.review-card__details blockquote { margin-top: 0.5rem; }
+	.review-less, .review-card__details[open] .review-more { display: none; }
+	.review-card__details[open] .review-less { display: inline; }
+	.review-card:has(.review-card__details[open]) .review-card__excerpt { display: none; }
 </style>

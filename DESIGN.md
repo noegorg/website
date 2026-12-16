@@ -1,70 +1,66 @@
 ---
 name: Noemi Grigoletto
-description: Warm editorial design for an Italian dietitian’s website.
+description: Warm, soft and rounded design for an Italian dietitian nutritionist's website.
 colors:
-  terracotta: "#ae674b"
-  action-brown: "#835039"
-  action-brown-light: "#925f47"
-  cocoa: "#321d17"
-  ivory: "#fff9f2"
-  paper: "#fffdf9"
-  home-terracotta: "#895b42"
-  home-cocoa: "#52463e"
-  home-ivory: "#f8f3ef"
-  home-paper: "#fffdfb"
-  home-sand: "#eee3db"
-  home-blush: "#e4d5ca"
+  background: "#f2eadf"
+  ink: "#3b2a1e"
+  text: "#5a3e2b"
+  accent: "#7a5536"
+  camel: "#b48a64"
+  peach: "#efdccb"
+  cream: "#faefd8"
+  beige: "#ede2d2"
 typography:
+  display:
+    fontFamily: "Playfair Display Variable, Georgia, serif"
   body:
     fontFamily: "Open Sans Variable, Open Sans, Arial, sans-serif"
-  display:
-    fontFamily: "Simonetta, Iowan Old Style, Georgia, serif"
-  headline:
-    fontFamily: "Droid Serif, Georgia, serif"
-  home-body:
-    fontFamily: "Poppins, sans-serif"
-  home-accent:
-    fontFamily: "Lora, Georgia, serif"
 rounded:
-  sm: "0.7rem"
-  md: "1.25rem"
-  lg: "2.25rem"
+  card: "2.25rem"
   pill: "999px"
-spacing:
-  gutter: "clamp(1.25rem, 4vw, 4.5rem)"
-  section: "clamp(5rem, 9vw, 9rem)"
 ---
 
 ## Overview
 
-The existing site uses warm editorial styling and a clear professional service structure. Noemi’s portrait anchors the homepage as a transparent cutout with clean edges. The original mark identifies the site in the shared header and footer.
+The restyle (December 2026) follows Andrea's test design "Noemi Nuovo Design", adapted with the content of the live site. It is soft, warm and rounded: veiled cards with a white border, pill buttons, a morphing portrait and gentle drifting blobs on the homepage only.
 
 ## Colors
 
-The shared shell and internal pages use the base cocoa, ivory, paper and terracotta palette. The homepage content uses its own muted brown and beige overrides. Soft gradients define the hero and selected sections, while paper surfaces make cards distinct from their surroundings.
+- Page background is beige `#f2eadf`; text is dark brown `#3b2a1e` with `#5a3e2b` for body copy; accent brown `#7a5536`; camel `#b48a64` for small lines and the dashed ring.
+- Two muted tints add variety without contrast: peach `#efdccb` and cream-yellow `#faefd8` (taken from the wall of the portrait). Inner-page cards default to beige `#ede2d2`.
+- Peach is used for the training section, the reviews, the footer on the homepage and selected cards. Cream is used for selected cards.
+- Green, blue and pink are not used. Pink and peach blobs appear only behind the homepage hero.
 
 ## Typography
 
-The shared shell and internal routes use Open Sans, Simonetta and Droid Serif. On the homepage, Poppins provides the body and bold headings. Lora italic provides emphasis in the hero, mission and designated internal titles.
+Playfair Display (variable, with italic) for headings; the italic accent word is in accent brown. Open Sans for body text and interface. The "Educazione alimentare" feature panels keep Open Sans bold headings, as on the previous site.
 
 ## Layout
 
-The shared page shell uses fluid gutters and a maximum content width of 76rem. The hero and training sections become single-column layouts on narrow screens. The two service entry cards sit side by side. Reviews are equal square cards in a horizontal scroll list.
-
-## Shapes
-
-Cards use rounded corners and thin borders. Buttons have a pill silhouette. The homepage portrait has no frame.
+Shared shell with fluid gutters and a 80rem maximum width. Inner pages have an eyebrow, a large title and veiled cards. Reviews are white cards in a horizontal scroll list.
 
 ## Components
 
-- The main booking action is a filled brown pill. Secondary actions use an outline.
-- The audience page groups its five topics into stacked expandable rows. The expanded mobile menu uses the same Lora italic as the homepage.
-- The service links are square, fully clickable cards with a heading, an icon and an arrow.
-- Review cards show the name above five gold stars. Long quotes have a short excerpt and an «Altro…» disclosure.
-
-- The consultation process uses the same pill treatment for preparation and follow-up disclosures, with separate blush and sand tones.
+- Primary action: dark brown pill with an arrow. Secondary: veil pill with a dark border. "Contattami" always has an envelope icon and is clearly a button (dark in the header).
+- The contact band is a dark rounded panel with two light pills.
+- Expandable rows (`details`) show a dark circle with "+" that rotates when open, so people see they open.
+- Home service cards are fully clickable, with a photo, a title and a "Scopri" pill.
+- Review cards: white, name, yellow stars, a 150-character excerpt and an "Altro…" disclosure.
 
 ## Do's and Don'ts
 
-- Keep keyboard focus visible and respect reduced motion preferences.
-- Preserve the warm palette, original mark and portrait with clean edges. Pair the workshop and evening photos with their sections.
+- Keep keyboard focus visible and respect reduced motion preferences (all animations are disabled).
+- Keep contrast low and colors muted; do not add saturated colors.
+- Keep the site static and mostly JavaScript-free: accordions use native `details`.
+- Do not invent claims. The "500+ pazienti soddisfatti" badge uses the wording requested by Andrea.
+- The original mark (`noemi-mark.png`, 322 px) is shown at 56 px in the header and footer; a larger original is needed for larger uses.
+
+## Architecture
+
+- Fully static Astro site with Tailwind CSS 4 through the Vite plugin. Global tokens and rules are in `src/styles/global.css`; inner-page rules are in `src/styles/service-pages.css`; the homepage has scoped styles.
+- Shared data is typed in `src/data/`. Metadata is in `src/layouts/BaseLayout.astro`.
+- Accessibility: semantic landmarks, skip link, visible focus, native mobile menu, alternative text.
+
+## Delivery boundaries
+
+- GitHub Pages hosts the static output at `noemigrigoletto.com`. AWS infrastructure is outside ordinary website work and live infrastructure must never be mutated.
