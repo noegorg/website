@@ -64,3 +64,7 @@ npm audit
 ```
 
 Do not upgrade across a major compatibility boundary without checking peer dependencies and release guidance.
+
+## Releases
+
+- Andrea's approval to implement a change also authorizes the agent to open the pull request, merge it and release it (pushing to `main` runs the GitHub Pages deploy workflow). Do not ask again for permission to merge. Confirm the deploy run succeeded and the live site shows the change.
