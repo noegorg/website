@@ -41,51 +41,26 @@ const areas = [
 ---
 
 <BaseLayout title="A chi è rivolto | Noemi Grigoletto" description="A chi si rivolge il percorso nutrizionale personalizzato." noindex>
-	<div class="page-shell service-page">
-		<a class="service-page__back" href="/consulenze">← Percorso nutrizionale</a>
-		<h1 class="service-page__title--italic">A chi è rivolto</h1>
-		<div class="areas-list">
-			{areas.map((area) => (
-				<details class="area-item disclosure">
+	<section class="page-head">
+		<div class="page-shell page-head__inner">
+			<a class="page-head__back" href="/consulenze">← Percorso nutrizionale</a>
+			<h1>A chi è <em>rivolto</em></h1>
+		</div>
+	</section>
+	<div class="page-shell page-body">
+		<div class="disclosure-list">
+			{areas.map((area, index) => (
+				<details class="area-item disclosure card" open={index === 0}>
 					<summary>{area.title}</summary>
 					<div class="area-item__content">
 						{'items' in area ? <ul>{area.items.map((item) => <li>{item}</li>)}</ul> : <p>{area.description}</p>}
 					</div>
 				</details>
 			))}
-		</div>
-		<div class="service-page__actions">
-			<ButtonLink href={site.bookingUrl} class="visit-booking" external>Prenota una prima visita</ButtonLink>
-			<ButtonLink href="/consulenze/come-si-svolge" variant="secondary">Come si svolge</ButtonLink>
+			<div class="page-actions">
+				<ButtonLink href={site.bookingUrl} external>Prenota una prima visita</ButtonLink>
+				<ButtonLink href="/consulenze/come-si-svolge" variant="secondary">Come si svolge</ButtonLink>
+			</div>
 		</div>
 	</div>
 </BaseLayout>
-
-<style>
-	.areas-list {
-		display: grid;
-		gap: 0.75rem;
-		max-width: 58rem;
-	}
-
-	.area-item {
-		padding: 1rem clamp(1rem, 3vw, 1.6rem);
-		border: var(--border);
-		border-radius: var(--radius-md);
-		background: var(--color-paper);
-	}
-
-	.area-item summary {
-		font-weight: 700;
-		font-size: clamp(1.05rem, 2vw, 1.25rem);
-	}
-
-	.area-item__content { margin-top: 0.8rem; }
-
-	.area-item ul {
-		list-style: disc;
-		padding-inline-start: 1.35rem;
-	}
-
-	.area-item li + li { margin-top: 0.35rem; }
-</style>

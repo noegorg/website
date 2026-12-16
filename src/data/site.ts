@@ -11,7 +11,7 @@ export interface DownloadResource {
 
 export const site = {
 	name: 'Noemi Grigoletto',
-	role: 'Dietista',
+	role: 'Dietista Nutrizionista',
 	baseUrl: 'https://noemigrigoletto.com',
 	email: 'dietista@noemigrigoletto.com',
 	phoneDisplay: '+39 349 241 8586',
@@ -22,8 +22,8 @@ export const site = {
 		{ name: 'Studio Bambù', address: 'Via Cà del Luogo 6, 36050 Bolzano Vicentino', mapUrl: 'https://maps.app.goo.gl/1LAMbqMKqZKWYKnu9' },
 	],
 	portrait: {
-		src: '/images/noemi-profilo-trasparente.webp',
-		alt: 'Noemi Grigoletto, dietista',
+		src: '/images/noemi-profilo-caldo.webp',
+		alt: 'Noemi Grigoletto, dietista nutrizionista',
 		width: 1080,
 		height: 1362,
 	},

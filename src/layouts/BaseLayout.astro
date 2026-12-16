@@ -3,10 +3,8 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import { site } from '../data/site';
 import '@fontsource-variable/open-sans';
-import '@fontsource/shrikhand/400.css';
-import '@fontsource/simonetta/400.css';
-import '@fontsource/simonetta/400-italic.css';
-import '@fontsource/lora/400-italic.css';
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
 import '../styles/global.css';
 
 interface Props {
@@ -19,6 +17,7 @@ interface Props {
 const { title, description, image = site.socialPreview, noindex = false } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, site.baseUrl);
 const socialImage = new URL(image, site.baseUrl);
+const isHome = Astro.url.pathname === '/';
 const serviceTransitionPage = Astro.url.pathname === '/' || /^\/(di-cosa-mi-occupo|consulenze)(\/|$)/.test(Astro.url.pathname);
 ---
 
@@ -50,7 +49,7 @@ const serviceTransitionPage = Astro.url.pathname === '/' || /^\/(di-cosa-mi-occu
 		<meta name="twitter:card" content="summary_large_image" />
 		{noindex && <meta name="robots" content="noindex" />}
 	</head>
-	<body>
+	<body data-page={isHome ? 'home' : undefined}>
 		<a class="skip-link" href="#main-content">Vai al contenuto principale</a>
 		<Header />
 		<main id="main-content"><slot /></main>

@@ -1,35 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ButtonLink from '../components/ui/ButtonLink.astro';
 import '../styles/service-pages.css';
 ---
 
 <BaseLayout title="Percorso nutrizionale personalizzato | Noemi Grigoletto" description="Scopri a chi è rivolto il percorso nutrizionale personalizzato e come si svolge." noindex>
-	<div class="page-shell service-page">
-		<h1 class="service-page__title--italic">Percorso nutrizionale personalizzato</h1>
-		<img class="consultation-photo" src="/images/noemi-consulenza-nutrizionale.webp" alt="Noemi durante una consulenza nutrizionale in studio" width="1200" height="953" decoding="async" />
-		<div class="service-page__grid">
-			<ButtonLink href="/consulenze/a-chi-e-rivolto" variant="secondary">A chi è rivolto</ButtonLink>
-			<ButtonLink href="/consulenze/come-si-svolge">Come si svolge</ButtonLink>
+	<section class="page-head">
+		<div class="page-shell page-head__inner">
+			<p class="eyebrow">Di cosa mi occupo</p>
+			<h1>Percorso nutrizionale <em>personalizzato</em></h1>
+		</div>
+	</section>
+	<div class="page-shell page-body">
+		<div class="consultation">
+			<div class="consultation__photo reveal">
+				<img src="/images/noemi-consulenza-nutrizionale.webp" alt="Noemi durante una consulenza nutrizionale in studio" width="1200" height="953" decoding="async" />
+			</div>
+			<div class="consultation__links">
+				<a class="big-link lift" href="/consulenze/a-chi-e-rivolto"><span>A chi è rivolto</span><span aria-hidden="true">→</span></a>
+				<a class="big-link big-link--dark lift" href="/consulenze/come-si-svolge"><span>Come si svolge</span><span aria-hidden="true">→</span></a>
+			</div>
 		</div>
 	</div>
 </BaseLayout>
-
-<style>
-	.consultation-photo {
-		width: 100%;
-		max-width: 48rem;
-		height: auto;
-		margin-bottom: 1.5rem;
-		border-radius: var(--radius-md);
-	}
-
-	.service-page__grid {
-		max-width: 44rem;
-	}
-
-	.service-page__grid :global(.button-link) {
-		min-height: 4.75rem;
-		font-size: 1.125rem;
-	}
-</style>

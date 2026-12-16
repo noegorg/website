@@ -6,84 +6,57 @@ import '../styles/service-pages.css';
 
 const inquiryBody = 'Buongiorno,\r\n\r\nSono [Nome]\r\n\r\nLe scrivo per chiedere informazioni riguardo...';
 const inquiryHref = `mailto:${site.email}?subject=${encodeURIComponent('Informazioni sull’educazione alimentare')}&body=${encodeURIComponent(inquiryBody)}`;
+
+const features = [
+	{
+		title: 'Laboratori di educazione alimentare',
+		text: 'Attività di gruppo per esplorare il cibo a partire da esempi vicini all’esperienza di bambini e ragazzi.',
+		src: '/images/noemi-educazione-alimentare.webp',
+		alt: 'Materiali illustrati e pennarelli durante un laboratorio di educazione alimentare',
+		width: 900,
+		height: 1200,
+	},
+	{
+		title: 'Formazioni aziendali',
+		text: 'Incontri di formazione a tema sana alimentazione e gestione di essa nella giornata lavorativa dalla pausa pranzo alla gestione dei pasti..',
+		src: '/images/noemi-formazioni-aziendali.webp',
+		alt: 'Noemi al computer davanti alla proiezione sul piatto sano',
+		width: 1000,
+		height: 1250,
+	},
+	{
+		title: 'Serate informative',
+		text: 'Incontri di approfondimento su temi legati all’alimentazione, con spazio per domande e dubbi che emergono nella vita quotidiana.',
+		src: '/images/noemi-serate-informative.webp',
+		alt: 'Noemi presenta una serata informativa sui carboidrati',
+		width: 1200,
+		height: 1450,
+	},
+];
 ---
 
 <BaseLayout title="Educazione alimentare | Noemi Grigoletto" description="Laboratori di educazione alimentare, formazioni aziendali e serate informative." noindex>
-	<div class="page-shell service-page">
-		<h1 class="service-page__title--italic">Educazione alimentare</h1>
-		<div class="education-list">
-			<section class="service-page__panel education-feature">
-				<div>
-					<h2>Laboratori di educazione alimentare</h2>
-					<p>Attività di gruppo per esplorare il cibo a partire da esempi vicini all’esperienza di bambini e ragazzi.</p>
-				</div>
-				<img class="workshop-photo" src="/images/noemi-educazione-alimentare.webp" alt="Materiali illustrati e pennarelli durante un laboratorio di educazione alimentare" width="900" height="1200" decoding="async" />
-			</section>
-			<section class="service-page__panel education-feature">
-				<div>
-					<h2>Formazioni aziendali</h2>
-					<p>Incontri di formazione a tema sana alimentazione e gestione di essa nella giornata lavorativa dalla pausa pranzo alla gestione dei pasti..</p>
-				</div>
-				<img src="/images/noemi-formazioni-aziendali.webp" alt="Noemi al computer davanti alla proiezione sul piatto sano" width="1000" height="1250" loading="lazy" decoding="async" />
-			</section>
-			<section class="service-page__panel education-feature">
-				<div>
-					<h2>Serate informative</h2>
-					<p>Incontri di approfondimento su temi legati all’alimentazione, con spazio per domande e dubbi che emergono nella vita quotidiana.</p>
-				</div>
-				<img src="/images/noemi-serate-informative.webp" alt="Noemi presenta una serata informativa sui carboidrati" width="1200" height="1450" loading="lazy" decoding="async" />
-			</section>
-			<div class="service-page__actions">
+	<section class="page-head">
+		<div class="page-shell page-head__inner">
+			<p class="eyebrow">Di cosa mi occupo</p>
+			<h1>Educazione <em>alimentare</em></h1>
+		</div>
+	</section>
+	<div class="page-shell page-body">
+		<div class="feature-list">
+			{features.map((feature, index) => (
+				<section class="feature">
+					<div class="feature__text">
+						<h2>{feature.title}</h2>
+						<p>{feature.text}</p>
+					</div>
+					<img src={feature.src} alt={feature.alt} width={feature.width} height={feature.height} loading={index === 0 ? undefined : 'lazy'} decoding="async" />
+				</section>
+			))}
+			<div class="page-actions">
 				<ButtonLink href={inquiryHref}>Chiedi informazioni</ButtonLink>
-				<ButtonLink href="/#di-cosa-mi-occupo" variant="secondary" class="back-link">Torna alla sezione precedente</ButtonLink>
+				<ButtonLink href="/#di-cosa-mi-occupo" variant="secondary" arrow="left">Torna alla sezione precedente</ButtonLink>
 			</div>
 		</div>
 	</div>
 </BaseLayout>
-
-<style>
-	.education-list {
-		display: grid;
-		gap: 1rem;
-		max-width: 60rem;
-	}
-
-	.service-page__actions {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-
-	:global(.back-link) {
-		flex-direction: row-reverse;
-	}
-
-	:global(.back-link svg),
-	:global(.back-link:hover svg) {
-		transform: rotate(180deg);
-	}
-
-	.education-feature {
-		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		align-items: center;
-		gap: clamp(1rem, 4vw, 3rem);
-	}
-
-	.education-feature img {
-		width: 100%;
-		height: auto;
-		border-radius: var(--radius-sm);
-	}
-
-	.education-feature .workshop-photo {
-		aspect-ratio: 9 / 10;
-		object-fit: cover;
-		object-position: center top;
-	}
-
-	@media (max-width: 43rem) {
-		.education-feature {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
