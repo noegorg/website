@@ -156,6 +156,7 @@ import { site } from '../data/site';
 	.hero__content { flex: 1 1 30rem; display: flex; flex-direction: column; gap: 1.75rem; }
 	.hero h1 { font-size: clamp(3.4rem, 7vw, 6.25rem); line-height: 1; letter-spacing: -0.01em; }
 	.hero__lead { max-width: 30rem; font-size: 1.1875rem; color: var(--text); }
+	.hero .eyebrow { color: var(--ink); }
 	.hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
 	.hero__portrait { position: relative; flex: 1 1 25rem; display: flex; justify-content: center; padding-block: 1.5rem; }
@@ -197,6 +198,13 @@ import { site } from '../data/site';
 		color: var(--text);
 	}
 	.hero__badge strong { font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--ink); }
+
+	@media (max-width: 40rem) {
+		.hero .eyebrow { gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.12em; line-height: 1.5; }
+		.hero .eyebrow::before { width: 1.5rem; }
+		.hero__badge { top: auto; bottom: 0.5rem; left: 0; padding: 0.55rem 0.85rem; border-radius: 1.25rem; }
+		.hero__badge strong { font-size: 1.5rem; }
+	}
 
 	.quick-contact { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
 	.quick-contact__inner { display: flex; justify-content: center; gap: 0.9rem; }
