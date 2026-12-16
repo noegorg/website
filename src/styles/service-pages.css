@@ -97,3 +97,17 @@
 .physical-location svg { flex: none; margin-top: 0.2rem; color: var(--accent); }
 .location-map { font-weight: 700; color: var(--accent); }
 .booking-intro { margin-bottom: 1.4rem; }
+
+.download-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-top: 0.5rem;
+	padding: 0.6rem 1.1rem;
+	background: #fff;
+	border: 2px solid var(--ink);
+	border-radius: 999px;
+	font-weight: 700;
+	text-decoration: none;
+}
+.download-link:hover { background: var(--bg); }
